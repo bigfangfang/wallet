@@ -139,8 +139,11 @@ theme = """
 .bfw .copy{color:#b45309}
 .bfw .filter.active{background:#0e1a30;color:#fff}
 .bfw .filter{color:#4b5563}
-.bfw .buy{border-color:#d1d5db}
-.bfw .buy:hover{background:#f9fafb}
+.bfw .buy{background:#f7931a;border:0;color:#0e1a30;font-weight:700;font-size:16px;padding:13px 18px;border-radius:12px;box-shadow:0 2px 0 #c76f0a}
+.bfw .buy:hover{background:#ffa940}
+.bfw .buy span{font-size:18px}
+.bfw .buy.buy--off{background:#f3f4f6;color:#6b7280;box-shadow:none;font-weight:500}
+.bfw .card-actions{margin-top:6px}
 .bfw .video-cover{border:0}
 .bfw .cover-one{background:linear-gradient(125deg,#0e1a30,#1f3357)}
 .bfw .cover-two{background:linear-gradient(125deg,#1f2937,#374151)}
