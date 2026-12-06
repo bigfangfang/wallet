@@ -86,6 +86,11 @@ def light(hexc):
 
 KEEP_COLOR_SEL = ('brand-logo', 'mini-play', '#video-player', '::backdrop', 'ms-c', 'ms-thumb', 'ms-desc-code', 'ms-desc-parts code', 'bf-tag')
 
+def bump(px):
+    # 原站很多 10–12px 的小字，放大到和存比特币页一致（正文 15–16px）
+    if px >= 16: return ('%g' % px)
+    return '%g' % max(13, min(16, px + 3.5))
+
 def scope(block):
     out, i = [], 0
     while i < len(block):
@@ -109,6 +114,7 @@ def scope(block):
         if sels:
             if not any(x in head for x in KEEP_COLOR_SEL):
                 decl = re.sub(r'#[0-9a-fA-F]{3,8}\b', lambda m: light(m.group(0)), decl)
+            decl = re.sub(r'(font-size:|font:)(\d+(?:\.\d+)?)px', lambda m: m.group(1) + bump(float(m.group(2))) + 'px', decl)
             out.append(','.join(sels) + '{' + decl + '}')
         i = k + 1
     return ''.join(out)
@@ -119,11 +125,11 @@ theme = """
  background:transparent;color:var(--text);font-family:inherit;line-height:1.65;max-width:1040px;margin:0 auto}
 .bfw section{scroll-margin-top:90px}
 .bfw>section{padding-top:72px}
-.bfw .eyebrow{color:#b45309;font-size:12px;letter-spacing:1.5px}
+.bfw .eyebrow{color:#b45309;font-size:13px;letter-spacing:1.5px}
 .bfw h2{font-size:28px;font-weight:900;letter-spacing:0;color:#111}
 .bfw h2>span{color:#f7931a}
 .bfw h3{color:#111}
-.bfw .section-heading>p,.bfw .muted,.bfw .directory-note{font-size:14px;color:#4b5563}
+.bfw .section-heading>p,.bfw .muted,.bfw .directory-note{font-size:15px;color:#4b5563}
 .bfw .primary,.bfw .button.primary{background:#f7931a;color:#0e1a30}
 .bfw .primary:hover{background:#ffa940}
 .bfw .wallet-card,.bfw .tool,.bfw .safety-list li,.bfw .faq-item,.bfw .deal,.bfw .ms-file,.bfw .ms-prep,.bfw .ms-compare>div{border-radius:16px}
@@ -158,6 +164,8 @@ theme = """
 .bfw img{max-width:100%;height:auto}
 .bfw .video-thumb img,.bfw .brand-logo img{height:100%}
 .bfw ul,.bfw ol{padding-left:0}
+
+.bfw .safety-list b,.bfw .ms-steps b,.bfw .ms-compare b,.bfw .ms-prep b,.bfw .ms-desc-parts b,.bfw .ms-desc-notes b,.bfw .ms-file-body>b,.bfw .tool-name,.bfw .faq-item summary{font-size:17px}
 @media(max-width:650px){.bfw>section{padding-top:52px}.bfw h2{font-size:24px}}
 """
 css_out = scoped + theme
