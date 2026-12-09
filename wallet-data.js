@@ -27,7 +27,8 @@
     {name:'SecuX',sub:'V20',offer:'折扣码 9 折',code:'BIGFANG',url:''},
     {name:'KeepKey',sub:'官方购买入口',offer:'查看当前优惠',url:'https://lddy.no/11a4b',dest:'keepkey.com'},
     {name:'Ballet 芭蕾钱包',search:'芭蕾钱包',sub:'官方购买入口',offer:'折扣码 95 折',code:'BIGFANG',url:'https://bitcoin.ballet.com/?ref=bigfang',bf:{offer:'黑五：REAL 两张装、三张装 5 折',short:'REAL 多张装 5 折',maxOff:50,until:'2026-11-30T23:59:59+08:00'}},
-    {name:'imKey',sub:'imKey Pro',offer:'暂无优惠信息',note:'购买链接正在更新，请稍后再来看。',url:''}
+    {name:'imKey',sub:'imKey Pro',offer:'暂无优惠信息',note:'购买链接正在更新，请稍后再来看。',url:''},
+    {name:'BitBox',sub:'BitBox02 / BitBox02 Nova · 瑞士开源',offer:'官方圣诞活动：全站 95 折 + 满额送赠品',note:'BitBox 官方圣诞活动，无需折扣码，从这里进入官网商店即可；结束时间以官网公告为准，价格、赠品与适用地区以结账页为准。',url:'https://shop.bitbox.swiss/?ref=pnpbuxse'}
   ];
 
   const brandAssets = {
@@ -42,7 +43,8 @@
     'SecuX':{brandId:'secux',logo:'./logo-secux.png'},
     'KeepKey':{brandId:'keepkey',logo:'./logo-keepkey.png'},
     'Ballet 芭蕾钱包':{brandId:'ballet',logo:'./logo-ballet.svg'},
-    'imKey':{brandId:'imkey',logo:'./logo-imkey.svg'}
+    'imKey':{brandId:'imkey',logo:'./logo-imkey.svg'},
+    'BitBox':{brandId:'bitbox',logo:'./logo-bitbox.svg'}
   };
 
   // 频道影片，2026-11-11 在 youtube.com/@dafang 核对
