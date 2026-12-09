@@ -40,3 +40,12 @@ GitHub 仓库 Settings → Pages → Deploy from a branch → main / (root)。Cu
 首页图案是 CSS 绘制的硬件钱包概念示意，不代表实际产品外观。视频封面为文字设计，并非视频原始缩略图。
 
 本地预览：在此文件夹运行 python3 -m http.server 8765，然后打开 http://127.0.0.1:8765/。
+
+## 同步到 bigfang.vip/store-bitcoin（WordPress 页面 ID 6734）
+
+wallet.bigfang.vip 现在只跳转到 https://bigfang.vip/store-bitcoin/ ，真正上线的是这个 WordPress 页面。页面内容里有两处都要更新，只改一处会被另一处盖掉：
+
+1. `<!--cards:start-->…<!--cards:end-->`、`<!--deals:start-->…<!--deals:end-->`、`deal-count`、"全部品牌"数字：静态卡片，给搜索引擎看。
+2. 页面里唯一的 `<script src="data:text/javascript;base64,…">`：内容是本仓库的 wallet-data.js + 页面交互代码，浏览器打开后会用它**重新渲染全部卡片**。数据改了却没更新这段，访客看到的还是旧卡片。
+
+logo 地址用 jsDelivr 固定提交：`https://cdn.jsdelivr.net/gh/bigfangfang/wallet@<完整 40 位 commit>/`。短哈希偶尔会被 jsDelivr 缓存成 404，用完整哈希更稳。
