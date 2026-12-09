@@ -10,7 +10,7 @@
  *   url       购买链接；留空（''）时按钮显示“购买链接更新中”，不可点击
  *   dest      短链接的实际落地网站，例如 'keyst.one'；填了会显示"跳转至 xxx"
  *   promo     大方专属限时活动 {offer, short, code, note, url, autoCodes, details, until}；会覆盖常规优惠；
- *   bf        品牌官方黑五活动 {offer, short, details, until}；单独显示一块，不覆盖大方的折扣码；
+ *   bf        品牌官方限时活动 {offer, short, details, until, tag, note}；tag/note 不填时默认按黑五显示；单独显示一块，不覆盖大方的折扣码；
  *             short 是黑五横幅上的一句话；maxOff 是这项活动的最大折扣百分比（用于首屏"最高 X 折"）；details 是逐条列出的活动内容；autoCodes 表示链接会自动带入的码；until 之前覆盖上面的 offer/code/note，
  *             过期后自动恢复，不用手动删
  */
@@ -29,7 +29,8 @@
     {name:'imKey',sub:'imKey Pro',offer:'暂无优惠信息',note:'购买链接正在更新，请稍后再来看。',url:''},
     {name:'BitBox',sub:'BitBox02 / BitBox02 Nova · 瑞士开源',offer:'官方圣诞活动：全站 95 折 + 满额送赠品',note:'BitBox 官方圣诞活动，无需折扣码，从这里进入官网商店即可；结束时间以官网公告为准，价格、赠品与适用地区以结账页为准。',url:'https://shop.bitbox.swiss/?ref=pnpbuxse'},
     {name:'Blockstream Jade',search:'Jade',sub:'Jade Plus / Jade · 开源比特币钱包',offer:'查看当前优惠',note:'目前连到 Blockstream 官网 Jade 页面；价格、活动与适用地区以官网结账页为准。',url:'https://blockstream.com/jade/'},
-    {name:'SecuX',sub:'V20',offer:'折扣码 9 折',code:'BIGFANG',url:''}
+    {name:'SecuX',sub:'V20',offer:'折扣码 9 折',code:'BIGFANG',url:''},
+    {name:'DCENT',search:'DCENT',sub:"DCENT X / DCENT S / 生物识别钱包（原 D'CENT）",offer:'查看当前优惠',note:'从这里进入 DCENT 官网商店；价格、活动与适用地区以结账页为准。',url:'https://store.dcentwallet.com/products/dcent-affiliates?bg_ref=pQEkpTYSja',bf:{tag:'YEAR-END SALE',note:'品牌官方年终活动，价格以官网结账页为准。',offer:'年终特卖：最高 46% off',short:'年终特卖最高 46% off',maxOff:46,details:['DCENT X + R3covery Card 套装：$219（原价 $249）'],until:'2026-12-31T08:00:00+08:00'}}
   ];
 
   const brandAssets = {
@@ -46,7 +47,8 @@
     'Ballet 芭蕾钱包':{brandId:'ballet',logo:'./logo-ballet.svg'},
     'imKey':{brandId:'imkey',logo:'./logo-imkey.svg'},
     'BitBox':{brandId:'bitbox',logo:'./logo-bitbox.svg'},
-    'Blockstream Jade':{brandId:'blockstream',logo:'./logo-blockstream.svg'}
+    'Blockstream Jade':{brandId:'blockstream',logo:'./logo-blockstream.svg'},
+    'DCENT':{brandId:'dcent',logo:'./logo-dcent.svg'}
   };
 
   // 频道影片，2026-11-11 在 youtube.com/@dafang 核对
@@ -169,7 +171,7 @@
   }
 
   function bfBox(bf) {
-    return `<div class="bf-box"><div class="bf-head"><span class="bf-tag">BLACK FRIDAY</span><span class="deal-end">截止 ${deadline(bf.until)}</span></div><p class="bf-offer">${esc(bf.offer)}</p>${bf.details ? `<ul class="promo-details">${bf.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}<p class="bf-note">品牌官方黑五活动，价格以官网结账页为准。</p></div>`;
+    return `<div class="bf-box"><div class="bf-head"><span class="bf-tag">${esc(bf.tag || 'BLACK FRIDAY')}</span><span class="deal-end">截止 ${deadline(bf.until)}</span></div><p class="bf-offer">${esc(bf.offer)}</p>${bf.details ? `<ul class="promo-details">${bf.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}<p class="bf-note">${esc(bf.note || '品牌官方黑五活动，价格以官网结账页为准。')}</p></div>`;
   }
 
   function offerBox(w) {
