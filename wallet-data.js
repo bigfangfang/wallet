@@ -24,11 +24,12 @@
     {name:'Keystone',sub:'Pro / 3 Pro',offer:'折扣码',code:'BIGFANG',note:'过去有过 9 折和 7 折两种活动，折扣力度与适用型号请在结账页确认。',url:'https://keyst.one/?rfsn=7686504.37a306',bf:{offer:'黑五全场 8 折',short:'全场 8 折',maxOff:20,until:'2026-12-04T23:59:59+08:00'}},
     {name:'Trezor',sub:'官网 / Safe 3 · Safe 5 · Safe 7',offer:'折扣码 95 折',code:'BIGFANG',url:'https://affil.trezor.io/aff_c?offer_id=133&aff_id=8005',bf:{offer:'黑五最高 6 折',short:'最高 6 折',maxOff:40,details:['Safe 3：省 33%','Safe 5：省 38%','Safe 7：省 28%','Keep Metal：省 30%'],until:'2027-01-05T23:59:59+08:00'}},
     {name:'CoolWallet',sub:'CoolWallet Pro',offer:'折扣码减 5 美元',code:'BIGFANG',url:'https://www.coolwallet.io/products/coolwallet-pro/?ref=bigfang'},
-    {name:'SecuX',sub:'V20',offer:'折扣码 9 折',code:'BIGFANG',url:''},
     {name:'KeepKey',sub:'官方购买入口',offer:'查看当前优惠',url:'https://lddy.no/11a4b',dest:'keepkey.com'},
     {name:'Ballet 芭蕾钱包',search:'芭蕾钱包',sub:'官方购买入口',offer:'折扣码 95 折',code:'BIGFANG',url:'https://bitcoin.ballet.com/?ref=bigfang',bf:{offer:'黑五：REAL 两张装、三张装 5 折',short:'REAL 多张装 5 折',maxOff:50,until:'2026-11-30T23:59:59+08:00'}},
     {name:'imKey',sub:'imKey Pro',offer:'暂无优惠信息',note:'购买链接正在更新，请稍后再来看。',url:''},
-    {name:'BitBox',sub:'BitBox02 / BitBox02 Nova · 瑞士开源',offer:'官方圣诞活动：全站 95 折 + 满额送赠品',note:'BitBox 官方圣诞活动，无需折扣码，从这里进入官网商店即可；结束时间以官网公告为准，价格、赠品与适用地区以结账页为准。',url:'https://shop.bitbox.swiss/?ref=pnpbuxse'}
+    {name:'BitBox',sub:'BitBox02 / BitBox02 Nova · 瑞士开源',offer:'官方圣诞活动：全站 95 折 + 满额送赠品',note:'BitBox 官方圣诞活动，无需折扣码，从这里进入官网商店即可；结束时间以官网公告为准，价格、赠品与适用地区以结账页为准。',url:'https://shop.bitbox.swiss/?ref=pnpbuxse'},
+    {name:'Blockstream Jade',search:'Jade',sub:'Jade Plus / Jade · 开源比特币钱包',offer:'查看当前优惠',note:'目前连到 Blockstream 官网 Jade 页面；价格、活动与适用地区以官网结账页为准。',url:'https://blockstream.com/jade/'},
+    {name:'SecuX',sub:'V20',offer:'折扣码 9 折',code:'BIGFANG',url:''}
   ];
 
   const brandAssets = {
@@ -44,7 +45,8 @@
     'KeepKey':{brandId:'keepkey',logo:'./logo-keepkey.png'},
     'Ballet 芭蕾钱包':{brandId:'ballet',logo:'./logo-ballet.svg'},
     'imKey':{brandId:'imkey',logo:'./logo-imkey.svg'},
-    'BitBox':{brandId:'bitbox',logo:'./logo-bitbox.svg'}
+    'BitBox':{brandId:'bitbox',logo:'./logo-bitbox.svg'},
+    'Blockstream Jade':{brandId:'blockstream',logo:'./logo-blockstream.svg'}
   };
 
   // 频道影片，2026-11-11 在 youtube.com/@dafang 核对
